@@ -1,0 +1,127 @@
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --color-canvas: #f5f5f7;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #ececef;
+  --color-surface-raised: #ffffff;
+  --color-glass: rgba(245, 245, 247, 0.72);
+  --color-scrim: rgba(17, 19, 24, 0.36);
+
+  /* Inks (WCAG AA verified >= 4.5:1) */
+  --color-ink: #111318;
+  --color-ink-secondary: #4b515d;
+  --color-ink-tertiary: #636976;
+  --color-ink-inverse: #ffffff;
+
+  /* Primary Accent */
+  --color-accent: #0a58ca;
+  --color-accent-hover: #0847a6;
+  --color-accent-soft: rgba(10, 88, 202, 0.08);
+  --color-focus-ring: #0a58ca;
+
+  /* Primary Button (calm ink button) */
+  --color-btn-primary-bg: #111318;
+  --color-btn-primary-bg-hover: #252932;
+  --color-btn-primary-ink: #ffffff;
+
+  /* Borders */
+  --color-border: rgba(17, 19, 24, 0.09);
+  --color-border-strong: rgba(17, 19, 24, 0.16);
+  --color-glass-edge: rgba(255, 255, 255, 0.65);
+
+  /* Status */
+  --color-success: #067647;
+  --color-success-soft: rgba(6, 118, 71, 0.09);
+  --color-danger: #b42318;
+  --color-danger-soft: rgba(180, 35, 24, 0.08);
+
+  /* Project Placeholder Tones */
+  --color-motif-k-bg: #edf2fb;
+  --color-motif-k-card: #ffffff;
+  --color-motif-k-accent: #1d4ed8;
+  --color-motif-k-line: rgba(29, 78, 216, 0.18);
+
+  --color-motif-c-bg: #fbf3ed;
+  --color-motif-c-card: #ffffff;
+  --color-motif-c-accent: #c2410c;
+  --color-motif-c-line: rgba(194, 65, 12, 0.18);
+
+  /* Elevation (offset + soft blur, never zero-offset halos) */
+  --shadow-card: 0 1px 2px rgba(17, 19, 24, 0.04), 0 6px 20px -10px rgba(17, 19, 24, 0.08);
+  --shadow-card-hover: 0 4px 10px -2px rgba(17, 19, 24, 0.07), 0 18px 34px -16px rgba(17, 19, 24, 0.14);
+  --shadow-modal: 0 24px 64px -16px rgba(17, 19, 24, 0.24), 0 4px 16px -4px rgba(17, 19, 24, 0.10);
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+
+  /* Layout */
+  --container-max: 70rem;
+  --header-height: 4rem;
+
+  /* Motion Curves & Budgets */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-press: 120ms;
+  --duration-fast: 160ms;
+  --duration-ui: 220ms;
+  --duration-modal-enter: 260ms;
+  --duration-modal-exit: 180ms;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-canvas: #0b0c0e;
+  --color-surface: #14161a;
+  --color-surface-subtle: #1c1f25;
+  --color-surface-raised: #181b20;
+  --color-glass: rgba(11, 12, 14, 0.72);
+  --color-scrim: rgba(0, 0, 0, 0.62);
+
+  --color-ink: #f5f5f7;
+  --color-ink-secondary: #b6bcc7;
+  --color-ink-tertiary: #9299a6;
+  --color-ink-inverse: #0b0c0e;
+
+  --color-accent: #66a3ff;
+  --color-accent-hover: #8cb9ff;
+  --color-accent-soft: rgba(102, 163, 255, 0.14);
+  --color-focus-ring: #66a3ff;
+
+  --color-btn-primary-bg: #f5f5f7;
+  --color-btn-primary-bg-hover: #e2e4e8;
+  --color-btn-primary-ink: #0b0c0e;
+
+  --color-border: rgba(255, 255, 255, 0.10);
+  --color-border-strong: rgba(255, 255, 255, 0.19);
+  --color-glass-edge: rgba(255, 255, 255, 0.08);
+
+  --color-success: #47cd89;
+  --color-success-soft: rgba(71, 205, 137, 0.13);
+  --color-danger: #f97066;
+  --color-danger-soft: rgba(249, 112, 102, 0.13);
+
+  --color-motif-k-bg: #11192a;
+  --color-motif-k-card: #182238;
+  --color-motif-k-accent: #7ab0ff;
+  --color-motif-k-line: rgba(122, 176, 255, 0.24);
+
+  --color-motif-c-bg: #221712;
+  --color-motif-c-card: #2c1e17;
+  --color-motif-c-accent: #fb923c;
+  --color-motif-c-line: rgba(251, 146, 60, 0.24);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px -12px rgba(0, 0, 0, 0.55);
+  --shadow-card-hover: 0 6px 16px -4px rgba(0, 0, 0, 0.45), 0 22px 40px -18px rgba(0, 0, 0, 0.65);
+  --shadow-modal: 0 28px 72px -12px rgba(0, 0, 0, 0.72), 0 4px 18px -4px rgba(0, 0, 0, 0.45);
+}
