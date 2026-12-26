@@ -317,18 +317,6 @@ defineProps<{
   opacity: 0.85;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  :global(.project-card:hover) .preview-img,
-  :global(.project-card:hover) .motif {
-    transform: scale(1.025);
-  }
-
-  .preview-frame--modal .preview-img,
-  .preview-frame--modal .motif {
-    transform: none !important;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .preview-img,
   .motif {

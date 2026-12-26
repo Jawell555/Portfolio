@@ -32,13 +32,18 @@ function closeProject(): void {
 
     <!-- Featured top row: Kolehiyohoo & Canteena -->
     <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-      <ProjectCard
-        v-for="project in featuredProjects"
+      <div
+        v-for="(project, index) in featuredProjects"
         :key="project.id"
-        :project="project"
-        featured
-        @select="openProject"
-      />
+        class="card-enter h-full"
+        :style="{ animationDelay: `${index === 0 ? 0 : 55}ms` }"
+      >
+        <ProjectCard
+          :project="project"
+          featured
+          @select="openProject"
+        />
+      </div>
     </div>
 
     <!-- Earlier projects in balanced grid -->
@@ -47,12 +52,17 @@ function closeProject(): void {
         Earlier Work
       </h2>
       <div class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <ProjectCard
-          v-for="project in otherProjects"
+        <div
+          v-for="(project, index) in otherProjects"
           :key="project.id"
-          :project="project"
-          @select="openProject"
-        />
+          class="card-enter h-full"
+          :style="{ animationDelay: `${[105, 138, 165, 188][index] ?? 190}ms` }"
+        >
+          <ProjectCard
+            :project="project"
+            @select="openProject"
+          />
+        </div>
       </div>
     </div>
 

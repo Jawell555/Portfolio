@@ -34,7 +34,8 @@ function onClick(): void {
 
     <div class="project-card-body">
       <div class="flex items-center justify-between gap-2">
-        <span class="text-[0.8125rem] font-medium tracking-[0.005em] text-[var(--color-ink-tertiary)]">
+        <span class="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium tracking-[0.005em] text-[var(--color-ink-tertiary)]">
+          <span v-if="featured" class="featured-dot" aria-hidden="true"></span>
           {{ project.category }}
         </span>
         <span class="card-arrow" aria-hidden="true">
@@ -102,6 +103,14 @@ function onClick(): void {
     color var(--duration-fast) var(--ease-out);
 }
 
+.featured-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--color-accent);
+  opacity: 0.85;
+}
+
 .tech-chip {
   display: inline-flex;
   align-items: center;
@@ -118,6 +127,11 @@ function onClick(): void {
   .project-card:hover .card-arrow {
     color: var(--color-ink);
     transform: translate(2px, -2px);
+  }
+
+  .project-card:hover :deep(.preview-img),
+  .project-card:hover :deep(.motif) {
+    transform: scale(1.025);
   }
 }
 

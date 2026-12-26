@@ -39,6 +39,19 @@ body {
     color var(--duration-ui) var(--ease-out);
 }
 
+/* Subtle drafting / map-grid backdrop behind the canvas */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image: radial-gradient(var(--color-dot) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 18%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 18%, transparent 80%);
+}
+
 ::selection {
   background-color: var(--color-accent-soft);
   color: var(--color-ink);
@@ -211,8 +224,13 @@ h4 {
     scroll-behavior: auto;
   }
 
-  .hero-enter {
-    animation: hero-fade 180ms ease backwards;
+  .hero-enter,
+  .card-enter {
+    animation: hero-fade 180ms ease backwards !important;
+  }
+
+  .pulse-dot {
+    animation: none !important;
   }
 
   @keyframes hero-fade {
@@ -232,6 +250,28 @@ h4 {
   .surface-card-interactive:hover,
   .surface-card-interactive:active {
     transform: none !important;
+  }
+}
+
+/* Non-uniform card entrance ripple */
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-enter {
+  animation: card-rise 320ms var(--ease-out) backwards;
+}
+
+@media print {
+  body::before {
+    display: none !important;
   }
 }
 

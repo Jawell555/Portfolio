@@ -195,5 +195,22 @@ const { printCv } = usePrintCv()
   color: var(--color-ink);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
+  transition: transform var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .skill-chip:hover {
+    transform: translateY(-1px);
+    border-color: var(--color-border-strong);
+    background-color: var(--color-surface-subtle);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-chip:hover {
+    transform: none;
+  }
 }
 </style>
