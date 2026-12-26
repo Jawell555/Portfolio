@@ -48,6 +48,11 @@
   --color-motif-c-accent: #c2410c;
   --color-motif-c-line: rgba(194, 65, 12, 0.18);
 
+  --color-motif-v-bg: #eef7f4;
+  --color-motif-v-card: #ffffff;
+  --color-motif-v-accent: #0f766e;
+  --color-motif-v-line: rgba(15, 118, 110, 0.2);
+
   /* Ambient blueprint dot pattern & 3D Rubik's cube opacity */
   --color-dot: rgba(17, 19, 24, 0.085);
   --color-route-stroke: rgba(10, 88, 202, 0.22);
@@ -126,6 +131,11 @@
   --color-motif-c-card: #2c1e17;
   --color-motif-c-accent: #fb923c;
   --color-motif-c-line: rgba(251, 146, 60, 0.24);
+
+  --color-motif-v-bg: #102120;
+  --color-motif-v-card: #162c2a;
+  --color-motif-v-accent: #2dd4bf;
+  --color-motif-v-line: rgba(45, 212, 191, 0.24);
 
   --color-dot: rgba(255, 255, 255, 0.09);
   --color-route-stroke: rgba(102, 163, 255, 0.28);

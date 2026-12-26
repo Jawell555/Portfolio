@@ -27,6 +27,7 @@ html {
   -webkit-text-size-adjust: 100%;
   overscroll-behavior-y: none;
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 body {

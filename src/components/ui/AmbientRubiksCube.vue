@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import type * as ThreeNS from 'three'
+import { useProjectsViewMode } from '@/composables/useProjectsViewMode'
 
 type Axis = 'x' | 'y' | 'z'
 type Layer = -1 | 0 | 1
@@ -68,6 +69,7 @@ const PALETTE = {
 
 const containerRef = ref<HTMLElement | null>(null)
 const router = useRouter()
+const { isCubeShowcaseActive } = useProjectsViewMode()
 
 let disposed = false
 let isAnimating = false
@@ -302,7 +304,7 @@ function runAnimatedMove(move: Move): void {
 }
 
 function triggerTurn(): void {
-  if (disposed || !renderer) return
+  if (disposed || !renderer || isCubeShowcaseActive.value) return
 
   const now = performance.now()
   if (now - lastTriggerTime < COALESCE_MS) return
@@ -557,7 +559,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="containerRef" class="cube-backdrop no-print" aria-hidden="true"></div>
+  <div
+    ref="containerRef"
+    class="cube-backdrop no-print"
+    :class="{ 'cube-backdrop--handoff': isCubeShowcaseActive }"
+    aria-hidden="true"
+  ></div>
 </template>
 
 <style scoped>
@@ -573,9 +580,15 @@ onBeforeUnmount(() => {
   justify-content: center;
   pointer-events: none;
   opacity: var(--cube-opacity);
-  transition: opacity var(--duration-ui) var(--ease-out);
+  transition: opacity 340ms var(--ease-out),
+    transform 420ms var(--ease-out);
   mask-image: radial-gradient(circle at 52% 48%, #000 66%, transparent 98%);
   -webkit-mask-image: radial-gradient(circle at 52% 48%, #000 66%, transparent 98%);
+}
+
+.cube-backdrop--handoff {
+  opacity: 0;
+  transform: translate(16vw, -16vh) scale(1.24);
 }
 
 .cube-backdrop :deep(.cube-canvas) {

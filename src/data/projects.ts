@@ -1,9 +1,10 @@
-import bmsDesktopImg from '@/assets/img/BMSD.png'
-import bmsWebImg from '@/assets/img/BMSW.png'
-import iskoLendImg from '@/assets/img/IskoLend.png'
+import bmsDesktopImg from '@/assets/img/BMSD.webp'
+import bmsWebImg from '@/assets/img/BMSW.webp'
+import iskoLendImg from '@/assets/img/IskoLend.webp'
 import timeApiImg from '@/assets/img/TimeManagementAPI.webp'
-import kolehiyohooImg from '@/assets/img/Kolehiyohoo.png'
+import kolehiyohooImg from '@/assets/img/Kolehiyohoo.webp'
 import canteenaImg from '@/assets/img/Canteena.webp'
+import valsensImg from '@/assets/img/ValSens.webp'
 import type { Project } from '@/types/portfolio'
 
 export const projects: Project[] = [
@@ -82,6 +83,40 @@ export const projects: Project[] = [
         kind: 'github',
     },
   ],
+  },
+  {
+    id: 'valsens',
+    title: 'ValSens',
+    category: '3D Web App · PWA',
+    featured: true,
+    collaboration: 'Solo',
+    summary:
+      'A local-first 3D Valorant sensitivity calibration arena using PSA A/B brackets, Pointer Lock aim drills, HRTF spatial audio, and biomechanical telemetry.',
+    overview:
+      'ValSens helps FPS players dial in their mouse sensitivity through an interactive Three.js 3D calibration arena rather than guesswork. Built with a strict pure-core architecture, it pairs physical swipe baseline measurements and blind PSA A/B rounds with flick, tracking, angle-peek, and target-switch drills, pure Web Audio HRTF cues, Monitor Match 0% scoped guidance, and offline-capable PWA storage with JSON backup.',
+    highlights: [
+      'Lazy-loaded Three.js 3D calibration arena with Pointer Lock and unadjusted mouse input',
+      'Deterministic PSA bracket schedules (full 7-round, fine-tune, and scoped zoom calibration)',
+      'Aim drills (flick/micro, strafing tracking, angle-peek, target-switch) with overshoot & accuracy telemetry',
+      'Pure Web Audio API 3D HRTF spatial spawn pings and hit feedback with zero external audio assets',
+      'Local-first offline PWA with mouse profile presets, cross-session trend diagnostics, and JSON export/import',
+    ],
+    technologies: ['React 19', 'TypeScript', 'Three.js', 'Web Audio API', 'PWA'],
+    image: valsensImg,
+    imageAlt: 'Screenshot of the ValSens 3D sensitivity calibration arena',
+    placeholderTheme: 'valsens',
+    links: [
+      {
+        label: 'ValSens',
+        url: 'https://valsensapp.vercel.app',
+        kind: 'live',
+      },
+      {
+        label: 'Source Code',
+        url: 'https://github.com/Jawell555/ValSens-Repo',
+        kind: 'github',
+      },
+    ],
   },
   {
     id: 'bms-desktop',

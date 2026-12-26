@@ -4,11 +4,12 @@ Modern multi-route personal portfolio built with **Vue 3**, **Vite**, **TypeScri
 
 ## Features
 
-- Dedicated bookmarkable routes (`/`, `/about`, `/projects`, `/contact`, and 404 fallback) with Vercel SPA rewrite support (`vercel.json`)
+- Dedicated bookmarkable routes (`/`, `/about`, `/projects`, `/contact`, and 404 fallback) with Vercel SPA rewrite and HTTP caching (`vercel.json`)
 - System-aware Light/Dark mode with zero initial paint flash and persistent manual toggle
-- Six projects (**Kolehiyohoo** and **Canteena** featured first, plus four legacy projects) with centered accessible detail modals
-- Categorized skills and dark-mode-safe print-to-PDF CV export (`John_Ruell_San_Lorenzo_CV`)
+- Seven projects (**Kolehiyohoo**, **Canteena**, and **ValSens** featured first, plus four legacy projects) with a toggleable **3D Rubik's Cube Showcase** (`3D Cube` / `Grid`) and accessible detail modals
+- Categorized skills (`Languages`, `Frontend`, `Backend & Data`, `Tools`, `AI`) and dark-mode-safe print-to-PDF CV export (`John_Ruell_San_Lorenzo_CV`) including a print-only Selected Projects summary
 - Inline-validated contact form powered by Web3Forms (`VITE_WEB3FORMS_KEY`) with honeypot spam protection and no blocking alerts
+- Subtle interactive Three.js 3D Rubik's cube background that turns smoothly on interactive actions and route switches
 
 ## Local Development
 
@@ -27,13 +28,13 @@ npm run dev
 - `npm run build` — Build production bundle to `dist/`
 - `npm run preview` — Preview the production build locally
 
-## Adding Screenshots & Links for Kolehiyohoo / Canteena
+## Managing Projects & Skills
 
-Update the `kolehiyohoo` and `canteena` entries in `src/data/projects.ts`:
+All portfolio copy, skills, socials, and projects live in typed modules under `src/data/`:
 
-1. Drop screenshots into `src/assets/img/` and import them statically.
-2. Replace `image: null` with the imported image.
-3. Add verified `{ label, url, kind }` objects to `links` and clear `availabilityNote` if no longer needed.
+- Projects & WebP screenshots: `src/data/projects.ts` + `src/assets/img/*.webp`
+- Skills & categories: `src/data/skills.ts`
+- Profile & bio: `src/data/profile.ts`
 
 ## Deployment
 

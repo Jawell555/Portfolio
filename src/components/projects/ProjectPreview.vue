@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Clock, Compass, GraduationCap, MapPin, Search, UtensilsCrossed } from '@lucide/vue'
+import { Clock, Compass, Crosshair, GraduationCap, MapPin, Search, UtensilsCrossed } from '@lucide/vue'
 import type { ProjectPlaceholderTheme } from '@/types/portfolio'
 
 defineProps<{
@@ -101,6 +101,36 @@ defineProps<{
       </div>
       <span class="motif-wordmark">{{ title }}</span>
     </div>
+
+    <!-- Bespoke editorial diagram motif for ValSens -->
+    <div
+      v-else-if="placeholderTheme === 'valsens'"
+      class="motif motif--valsens"
+      role="img"
+      :aria-label="imageAlt"
+    >
+      <div class="motif-window">
+        <div class="motif-queue-top">
+          <div class="motif-valsens-badge">
+            <span class="motif-queue-num">103° HFOV · PSA</span>
+          </div>
+          <span class="motif-icon-pill motif-icon-pill--v">
+            <Crosshair :size="14" :stroke-width="1.9" aria-hidden="true" />
+          </span>
+        </div>
+
+        <div class="motif-valsens-arena">
+          <span class="motif-reticle-ring"></span>
+          <span class="motif-reticle-dot"></span>
+          <div class="motif-valsens-metrics">
+            <span>eDPI</span>
+            <span>cm/360</span>
+            <span>HRTF 3D</span>
+          </div>
+        </div>
+      </div>
+      <span class="motif-wordmark">{{ title }}</span>
+    </div>
   </div>
 </template>
 
@@ -145,6 +175,11 @@ defineProps<{
   color: var(--color-motif-c-accent);
 }
 
+.motif--valsens {
+  background-color: var(--color-motif-v-bg);
+  color: var(--color-motif-v-accent);
+}
+
 .motif-window {
   flex: 1;
   min-height: 0;
@@ -162,6 +197,10 @@ defineProps<{
 
 .motif--canteena .motif-window {
   background-color: var(--color-motif-c-card);
+}
+
+.motif--valsens .motif-window {
+  background-color: var(--color-motif-v-card);
 }
 
 .motif-search {
@@ -210,6 +249,58 @@ defineProps<{
 .motif-icon-pill--c {
   background-color: var(--color-motif-c-bg);
   color: var(--color-motif-c-accent);
+}
+
+.motif-icon-pill--v {
+  background-color: var(--color-motif-v-bg);
+  color: var(--color-motif-v-accent);
+}
+
+.motif-valsens-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  background-color: var(--color-motif-v-bg);
+  border: 1px solid var(--color-motif-v-line);
+}
+
+.motif-valsens-arena {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 9px;
+  border: 1px solid var(--color-border);
+  padding: 0.5rem;
+}
+
+.motif-reticle-ring {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 9999px;
+  border: 1.5px dashed var(--color-motif-v-line);
+}
+
+.motif-reticle-dot {
+  position: absolute;
+  top: calc(50% - 0.72rem);
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: currentColor;
+}
+
+.motif-valsens-metrics {
+  display: flex;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--color-ink-secondary);
 }
 
 .motif-bar {

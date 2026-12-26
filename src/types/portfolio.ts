@@ -28,7 +28,7 @@ export interface ProjectLink {
   kind: 'github' | 'live'
 }
 
-export type ProjectPlaceholderTheme = 'kolehiyohoo' | 'canteena' | null
+export type ProjectPlaceholderTheme = 'kolehiyohoo' | 'canteena' | 'valsens' | null
 
 export interface Project {
   id: string
