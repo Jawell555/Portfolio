@@ -51,13 +51,44 @@
     border: 1px solid #d8dce3 !important;
   }
 
+  .print-only-section {
+    display: block !important;
+    margin-top: 1.5rem !important;
+    padding-top: 1rem !important;
+    border-top: 1px solid #d8dce3 !important;
+  }
+
+  .cv-print-heading {
+    margin: 0 0 0.65rem !important;
+    font-size: 1.05rem !important;
+    font-weight: 700 !important;
+    color: #111318 !important;
+  }
+
+  .cv-projects-list {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.55rem !important;
+  }
+
+  .cv-project-row {
+    padding: 0.6rem 0.75rem !important;
+    border-radius: 8px !important;
+  }
+
+  .cv-project-head {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.1rem !important;
+  }
+
   * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
   @page {
-    margin: 1.5cm;
+    margin: 1.2cm;
     size: auto;
   }
 }

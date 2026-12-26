@@ -3,6 +3,7 @@ import { ArrowRight, Compass, Download, GraduationCap } from '@lucide/vue'
 import ActionButton from '@/components/ui/ActionButton.vue'
 import { usePrintCv } from '@/composables/usePrintCv'
 import { profile } from '@/data/profile'
+import { projects } from '@/data/projects'
 import { skillCategories } from '@/data/skills'
 
 const { printCv } = usePrintCv()
@@ -106,6 +107,36 @@ const { printCv } = usePrintCv()
                 {{ skill }}
               </span>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Print-only Selected Projects summary for complete CV PDF -->
+      <div class="print-only-section hidden print:block">
+        <h2 class="cv-print-heading">Selected Projects</h2>
+        <div class="cv-projects-list">
+          <div
+            v-for="project in projects"
+            :key="project.id"
+            class="cv-block cv-project-row"
+          >
+            <div class="cv-project-head">
+              <strong class="text-[0.9rem] font-semibold text-[var(--color-ink)]">
+                {{ project.title }}
+              </strong>
+              <span class="text-[0.76rem] text-[var(--color-ink-tertiary)]">
+                {{ project.category }} · {{ project.collaboration }}
+              </span>
+            </div>
+            <p class="mt-1 mb-0 text-[0.8rem] leading-[1.45] text-[var(--color-ink-secondary)]">
+              {{ project.summary }}
+            </p>
+            <p class="mt-1 mb-0 text-[0.75rem] text-[var(--color-ink-tertiary)]">
+              Stack: {{ project.technologies.join(', ') }}
+              <template v-if="project.links.length > 0">
+                · {{ project.links[0].url.replace(/^https?:\/\//, '') }}
+              </template>
+            </p>
           </div>
         </div>
       </div>

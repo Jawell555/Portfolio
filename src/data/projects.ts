@@ -1,7 +1,7 @@
 import bmsDesktopImg from '@/assets/img/BMSD.png'
 import bmsWebImg from '@/assets/img/BMSW.png'
 import iskoLendImg from '@/assets/img/IskoLend.png'
-import timeApiImg from '@/assets/img/TimeManagementAPI.png'
+import timeApiImg from '@/assets/img/TimeManagementAPI.webp'
 import kolehiyohooImg from '@/assets/img/Kolehiyohoo.png'
 import canteenaImg from '@/assets/img/Canteena.webp'
 import type { Project } from '@/types/portfolio'

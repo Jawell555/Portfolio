@@ -1,5 +1,5 @@
-import logoImg from '@/assets/img/Logo.jpg'
-import portraitImg from '@/assets/img/profile.png'
+import logoImg from '@/assets/img/Logo.webp'
+import portraitImg from '@/assets/img/profile.webp'
 import type { Profile } from '@/types/portfolio'
 
 export const profile: Profile = {
